@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venkata Dinakar Nimmala — AI Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0e0e;--ink2:#1c1c1c;--paper:#f7f4ef;--paper2:#efe9df;
+  --teal:#007a72;--teal-l:#00a89e;--teal-glow:rgba(0,122,114,.12);
+  --amber:#c97c00;--amber-l:#f0a020;--smoke:#8a8070;--rule:#d4cfc6;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Syne',sans-serif;font-weight:400;overflow-x:hidden;cursor:none}
+.cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--teal);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cur-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--teal);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .2s;opacity:.5}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:22px 64px;mix-blend-mode:multiply}
+.logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.3rem;letter-spacing:.04em;color:var(--ink)}.logo em{font-style:italic;color:var(--teal)}
+.nav-r{display:flex;gap:36px;list-style:none}.nav-r a{text-decoration:none;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--smoke);transition:color .2s}.nav-r a:hover{color:var(--ink)}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:flex-end;padding:0 64px 80px;overflow:hidden}
+.hero-bg{position:absolute;bottom:-40px;left:-20px;font-family:'Cormorant Garamond',serif;font-size:clamp(120px,18vw,260px);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px var(--rule);white-space:nowrap;pointer-events:none;user-select:none;opacity:.5}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:60px;width:100%;padding-top:120px}
+.hero-kicker{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--teal);letter-spacing:.2em;text-transform:uppercase;margin-bottom:28px;opacity:0;animation:up .6s .1s forwards}.hero-kicker::before{content:'// ';opacity:.45}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,7vw,7rem);font-weight:700;line-height:.95;opacity:0;animation:up .8s .2s forwards}.hero-name .l2{font-style:italic;font-weight:600;color:var(--teal);display:block}.hero-name .l3{display:block}
+.hero-rule{width:100%;height:1px;background:var(--rule);margin:32px 0;opacity:0;animation:up .5s .5s forwards}
+.hero-desc{font-size:1.05rem;line-height:1.8;color:var(--smoke);max-width:520px;margin-bottom:40px;opacity:0;animation:up .7s .55s forwards}
+.hero-btns{display:flex;gap:14px;opacity:0;animation:up .7s .65s forwards}
+.btn{padding:14px 30px;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:none;cursor:none;transition:all .25s;display:inline-block}
+.bf{background:var(--ink);color:var(--paper)}.bf:hover{background:var(--teal);color:#fff}
+.bl{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}.bl:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.hero-right{text-align:right;opacity:0;animation:up .7s .4s forwards;padding-bottom:4px}
+.hero-stats{display:flex;flex-direction:column;gap:28px}
+.hs-num{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;line-height:1}.hs-num em{font-style:normal;color:var(--teal)}
+.hs-lbl{font-size:.7rem;color:var(--smoke);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.ticker-wrap{position:relative;z-index:2;overflow:hidden;background:var(--ink);padding:14px 0;border-top:1px solid rgba(255,255,255,.06)}
+.ticker{display:flex;white-space:nowrap;animation:ticker 28s linear infinite}
+.ti{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;padding:0 48px}.ti span{color:var(--teal-l);margin-right:24px}
+.about{position:relative;z-index:1;background:var(--paper)}
+.about-inner{max-width:1160px;margin:0 auto;padding:120px 64px;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.albl{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--teal);letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
+.ah{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15}.ah em{font-style:italic;color:var(--amber)}
+.ab{font-size:1rem;line-height:1.9;color:var(--smoke);margin-bottom:40px}.ab strong{color:var(--ink);font-weight:600}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px}
+.atag{padding:7px 16px;border:1.5px solid var(--rule);font-size:.76rem;font-weight:600;letter-spacing:.06em;color:var(--smoke);transition:all .2s;cursor:none}.atag:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-glow)}.atag.hi{border-color:rgba(0,122,114,.35);color:var(--teal);background:var(--teal-glow)}
+.impact{background:var(--ink);position:relative;z-index:1;overflow:hidden}
+.impact::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,122,114,.15),transparent 65%);pointer-events:none}
+.impact-inner{max-width:1160px;margin:0 auto;padding:120px 64px}
+.ilbl{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--teal-l);letter-spacing:.2em;text-transform:uppercase;margin-bottom:48px;display:flex;align-items:center;gap:16px}.ilbl::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.ic{background:var(--ink2);padding:48px 40px;position:relative;overflow:hidden;transition:background .3s}.ic::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--amber));transform:scaleX(0);transform-origin:left;transition:transform .35s}.ic:hover{background:#222}.ic:hover::after{transform:scaleX(1)}
+.ic-big{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,4vw,4.5rem);font-weight:700;line-height:1;color:#fff;margin-bottom:12px}.ic-big em{font-style:normal;color:var(--teal-l)}
+.ic-lbl{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.6}
+.exp{position:relative;z-index:1;background:var(--paper2)}
+.exp-inner{max-width:1160px;margin:0 auto;padding:120px 64px}
+.eye{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--teal);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:64px}.stitle em{font-style:italic;color:var(--amber)}
+.ej{border-top:1px solid var(--rule);padding:32px 0;cursor:none}.ej:last-child{border-bottom:1px solid var(--rule)}
+.ej-top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.ej-co{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:4px}
+.ej-role{font-size:.83rem;color:var(--teal);font-weight:600;letter-spacing:.04em}
+.ej-meta{text-align:right}.ej-dates{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--smoke);margin-bottom:10px}
+.ej-toggle{width:32px;height:32px;border:1.5px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--smoke);margin-left:auto;transition:all .25s}.ej.open .ej-toggle{border-color:var(--teal);color:var(--teal);transform:rotate(45deg)}
+.ej-body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}.ej.open .ej-body{max-height:700px;padding-top:24px}
+.ejb{list-style:none;display:flex;flex-direction:column;gap:12px}.ejb li{font-size:.92rem;line-height:1.75;color:var(--smoke);padding-left:24px;position:relative}.ejb li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:.82rem}.ejb strong{color:var(--ink);font-weight:600}
+.ai-pill{display:inline-block;background:rgba(0,122,114,.1);border:1px solid rgba(0,122,114,.3);color:var(--teal);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-left:10px;vertical-align:middle}
+.skills{position:relative;z-index:1;background:var(--paper)}
+.skills-inner{max-width:1160px;margin:0 auto;padding:120px 64px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 40px}
+.sg-cat{font-family:'IBM Plex Mono',monospace;font-size:.66rem;color:var(--amber);letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.sg-tags{display:flex;flex-direction:column;gap:8px}.sg-tag{font-size:.83rem;color:var(--smoke);padding:6px 0;border-bottom:1px solid transparent;transition:all .2s;cursor:none}.sg-tag:hover{color:var(--ink);border-color:var(--rule);padding-left:8px}
+.edu{background:var(--ink);color:#fff;position:relative;z-index:1}
+.edu-inner{max-width:1160px;margin:0 auto;padding:100px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08)}
+.edu-card{background:var(--ink2);padding:48px 40px;transition:background .3s}.edu-card:hover{background:#1e1e1e}
+.edu-deg{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--teal-l);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.edu-prog{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:10px}
+.edu-sch{font-size:.82rem;color:rgba(255,255,255,.35)}
+.contact{position:relative;z-index:1;background:var(--paper2);overflow:hidden}
+.contact::before{content:'HELLO';position:absolute;right:-60px;bottom:-60px;font-family:'Cormorant Garamond',serif;font-size:clamp(100px,15vw,200px);font-weight:700;color:transparent;-webkit-text-stroke:1px var(--rule);pointer-events:none;line-height:1}
+.contact-inner{max-width:1160px;margin:0 auto;padding:120px 64px;position:relative;z-index:2}
+.contact-inner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:700;line-height:1.05;margin-bottom:12px}.contact-inner h2 em{font-style:italic;color:var(--teal)}
+.contact-inner p{font-size:1rem;color:var(--smoke);margin-bottom:48px;max-width:480px;line-height:1.7}
+.clinks{display:flex;gap:14px;flex-wrap:wrap}
+footer{background:var(--ink);color:rgba(255,255,255,.25);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s,transform .75s}.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .75s,transform .75s}.reveal-r.on{opacity:1;transform:translateX(0)}
+@media(max-width:960px){
+  nav{padding:16px 24px}.nav-r{display:none}
+  .hero{padding:0 24px 60px}.hero-content{grid-template-columns:1fr}.hero-right{display:none}
+  .about-inner{grid-template-columns:1fr;padding:70px 24px}
+  .impact-inner,.exp-inner,.skills-inner,.contact-inner{padding:70px 24px}
+  .igrid{grid-template-columns:1fr}.sgrid{grid-template-columns:repeat(2,1fr)}
+  .edu-inner{grid-template-columns:1fr;gap:2px}
+  footer{flex-direction:column;gap:8px;text-align:center;padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav>
+  <div class="logo">VDN<em>.</em></div>
+  <ul class="nav-r">
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">AI PM</div>
+  <div class="hero-content">
+    <div>
+      <p class="hero-kicker">AI Product Manager · 18+ Years</p>
+      <h1 class="hero-name">Venkata<em class="l2">Dinakar</em><span class="l3">Nimmala</span></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-desc">Modernizing geospatial and financial data platforms with AI. Scaling enterprise systems to 1,000+ users. Reducing 20-day cycles to 2 days. Building what hasn't been built before.</p>
+      <div class="hero-btns">
+        <a href="mailto:vnimmala@hotmail.com" class="btn bf">Get in Touch</a>
+        <a href="https://linkedin.com/in/vnimmala" target="_blank" class="btn bl">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div><div class="hs-num">90<em>%</em></div><div class="hs-lbl">Cycle Reduction</div></div>
+        <div><div class="hs-num">1K<em>+</em></div><div class="hs-lbl">Platform Users</div></div>
+        <div><div class="hs-num">$5<em>M</em></div><div class="hs-lbl">Program Led</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ti"><span>✦</span>AI Product Management</span><span class="ti"><span>✦</span>Geospatial Data Platforms</span><span class="ti"><span>✦</span>Enterprise Automation</span><span class="ti"><span>✦</span>GenAI · LLM Integration</span><span class="ti"><span>✦</span>Federal Program Leadership</span><span class="ti"><span>✦</span>Data Pipeline Engineering</span><span class="ti"><span>✦</span>Stakeholder Alignment</span><span class="ti"><span>✦</span>AI Product Management</span><span class="ti"><span>✦</span>Geospatial Data Platforms</span><span class="ti"><span>✦</span>Enterprise Automation</span><span class="ti"><span>✦</span>GenAI · LLM Integration</span><span class="ti"><span>✦</span>Federal Program Leadership</span><span class="ti"><span>✦</span>Data Pipeline Engineering</span><span class="ti"><span>✦</span>Stakeholder Alignment</span>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <div class="about-inner">
+    <div>
+      <p class="albl reveal">Profile</p>
+      <h2 class="ah reveal">Product leader<br>at the edge of<br><em>AI & data.</em></h2>
+    </div>
+    <div class="reveal-r">
+      <p class="ab">I build enterprise data platforms that scale, automate, and think. At <strong>USDA</strong>, I own the roadmap for geospatial and financial systems powering 100+ teams nationwide — and I'm leading the agency's first <strong>0→1 GenAI initiative</strong> to bring natural language querying to datasets that previously required GIS specialists to unlock.</p>
+      <p class="ab">Before that, <strong>15+ years at Dewberry</strong> leading federal programs for FEMA and USACE — managing $5M programs, coordinating 70+ engineers, and building the visualization platforms that replaced entire coordination workflows.</p>
+      <div class="tag-row">
+        <span class="atag hi">AI / GenAI</span><span class="atag hi">Geospatial Data</span><span class="atag hi">Federal Platforms</span><span class="atag">LLM Roadmapping</span><span class="atag">Pipeline Automation</span><span class="atag">Tableau · Power BI</span><span class="atag">FEMA · USACE</span><span class="atag">Agile / Scrum</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="impact">
+  <div class="impact-inner">
+    <p class="ilbl reveal">By the numbers</p>
+    <div class="igrid reveal">
+      <div class="ic"><div class="ic-big">20<em>→2</em></div><div class="ic-lbl">Days compressed in reporting cycle via full pipeline automation at USDA</div></div>
+      <div class="ic"><div class="ic-big">12<em>hr</em></div><div class="ic-lbl">Production cycle achieved — extraction to distribution, fully automated</div></div>
+      <div class="ic"><div class="ic-big">3<em>hr</em></div><div class="ic-lbl">Manual QA reduced from multi-day effort through automated validation</div></div>
+      <div class="ic"><div class="ic-big">100<em>+</em></div><div class="ic-lbl">Nationwide teams powered by authoritative geospatial & financial platforms</div></div>
+      <div class="ic"><div class="ic-big">$5<em>M</em></div><div class="ic-lbl">National stream validation program led — 70+ engineers, 10 regional teams</div></div>
+      <div class="ic"><div class="ic-big">35<em>%</em></div><div class="ic-lbl">Processing time reduction via automated hydrologic & floodplain workflows</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="exp">
+  <div class="exp-inner">
+    <p class="eye reveal">Career</p>
+    <h2 class="stitle reveal">Professional <em>experience</em></h2>
+    <div class="reveal">
+      <div class="ej open" onclick="tog(this)">
+        <div class="ej-top">
+          <div><div class="ej-co">USDA – Natural Resources Conservation Service</div><div class="ej-role">Product Manager, ConGeo / GDAC Enterprise Data Platforms <span class="ai-pill">AI Initiative</span></div></div>
+          <div class="ej-meta"><div class="ej-dates">Dec 2021 – Present</div><div class="ej-toggle">+</div></div>
+        </div>
+        <div class="ej-body"><ul class="ejb">
+          <li>Own end-to-end roadmap for authoritative geospatial and financial data platforms powering downstream reporting across <strong>100+ teams nationwide</strong>.</li>
+          <li>Compressed reporting cycle from <strong>20 days to 2 days</strong> by modernizing legacy workflows and automating the full extraction → validation → approval → distribution pipeline.</li>
+          <li>Achieved <strong>12-hour production cycle</strong> and reduced manual QA from multi-day effort to 3 hours via automated validation pipelines.</li>
+          <li>Align cross-functional teams — engineering, analytics, and policy — to deliver scalable, enterprise-grade architecture.</li>
+          <li><strong>GenAI Initiative (0→1):</strong> Designed Generative Spatial Intelligence concept enabling natural language querying of funding and geospatial datasets for non-GIS leaders. Defined LLM + vector embedding roadmap; built Tableau/Power BI simulation to validate AI-driven self-serve analytics workflow.</li>
+        </ul></div>
+      </div>
+      <div class="ej" onclick="tog(this)">
+        <div class="ej-top">
+          <div><div class="ej-co">Dewberry – National Federal Programs</div><div class="ej-role">Senior Engineer / Data Visualization Lead / Program Lead</div></div>
+          <div class="ej-meta"><div class="ej-dates">May 2006 – Dec 2021</div><div class="ej-toggle">+</div></div>
+        </div>
+        <div class="ej-body"><ul class="ejb">
+          <li>Led <strong>$5M national stream validation program</strong> — 70+ engineers across 10 regional teams.</li>
+          <li>Built geospatial Tableau dashboard tracking multi-region production, significantly reducing coordination overhead.</li>
+          <li>Automated hydrologic and floodplain workflows, <strong>cutting processing time 25–35%</strong>.</li>
+          <li>Delivered GIS platforms supporting <strong>FEMA RiskMAP</strong> and USACE initiatives nationwide.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <div class="skills-inner">
+    <p class="eye reveal">Capabilities</p>
+    <h2 class="stitle reveal">Core <em>skills</em></h2>
+    <div class="sgrid reveal">
+      <div><div class="sg-cat">Product</div><div class="sg-tags"><span class="sg-tag">Product Strategy</span><span class="sg-tag">Roadmapping</span><span class="sg-tag">0→1 Development</span><span class="sg-tag">Agile / Scrum</span><span class="sg-tag">Feature Prioritization</span></div></div>
+      <div><div class="sg-cat">AI & Data</div><div class="sg-tags"><span class="sg-tag">GenAI / LLM</span><span class="sg-tag">Vector Embeddings</span><span class="sg-tag">Semantic Search</span><span class="sg-tag">Data Pipelines</span><span class="sg-tag">Geospatial Platforms</span></div></div>
+      <div><div class="sg-cat">Tools</div><div class="sg-tags"><span class="sg-tag">Tableau</span><span class="sg-tag">Power BI</span><span class="sg-tag">GIS / ESRI</span><span class="sg-tag">NL Querying</span><span class="sg-tag">FEMA RiskMAP</span></div></div>
+      <div><div class="sg-cat">Leadership</div><div class="sg-tags"><span class="sg-tag">Stakeholder Alignment</span><span class="sg-tag">Federal Program Mgmt</span><span class="sg-tag">Multi-team Coordination</span><span class="sg-tag">KPI Definition</span><span class="sg-tag">Change Management</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="edu">
+  <div class="edu-inner reveal">
+    <div class="edu-card"><div class="edu-deg">Postgraduate</div><div class="edu-prog">AI & ML Business Applications</div><div class="edu-sch">University of Texas at Austin</div></div>
+    <div class="edu-card"><div class="edu-deg">M.S.</div><div class="edu-prog">Civil & Environmental Engineering</div><div class="edu-sch">UNC Charlotte</div></div>
+    <div class="edu-card"><div class="edu-deg">B.S.</div><div class="edu-prog">Civil Engineering</div><div class="edu-sch">Osmania University</div></div>
+  </div>
+</div>
+
+<section id="contact" class="contact">
+  <div class="contact-inner reveal">
+    <h2>Let's build<br><em>something</em><br>that matters.</h2>
+    <p>Open to senior AI product leadership roles in federal, infrastructure, enterprise data, and beyond.</p>
+    <div class="clinks">
+      <a href="mailto:vnimmala@hotmail.com" class="btn bf">vnimmala@hotmail.com</a>
+      <a href="tel:7036551318" class="btn bl">(703) 655-1318</a>
+      <a href="https://linkedin.com/in/vnimmala" target="_blank" class="btn bl">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Venkata Dinakar Nimmala · Allen, TX</span>
+  <span>AI Product Manager · Geospatial · Federal Data · GenAI</span>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.ej,.atag,.sg-tag,.btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='52px';ring.style.height='52px';ring.style.opacity='.8'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.opacity='.5'});
+});
+function tog(el){const o=el.classList.contains('open');document.querySelectorAll('.ej').forEach(e=>e.classList.remove('open'));if(!o)el.classList.add('open')}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
